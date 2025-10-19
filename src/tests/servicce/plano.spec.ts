@@ -67,7 +67,7 @@ describe('PlanoService', () => {
                 tema: 'Números',
                 duracao: '50 minutos',
                 recursos: 'Lousa e giz',
-                userId: 'user-123'
+                user_id: 'user-123'
             };
 
             const result = await service.generateAndSavePlan(input);
@@ -91,7 +91,7 @@ describe('PlanoService', () => {
                 nivel_ensino: 'Médio',
                 componente: 'História',
                 tema: 'Idade Média',
-                userId: 'user-321'
+                user_id: 'user-321'
             };
 
             await expect(service.generateAndSavePlan(input)).rejects.toThrow(
@@ -114,7 +114,7 @@ describe('PlanoService', () => {
                 nivel_ensino: 'Fundamental',
                 componente: 'Ciências',
                 tema: 'Plantas',
-                userId: 'user-777'
+                user_id: 'user-777'
             };
 
             await expect(service.generateAndSavePlan(input)).rejects.toThrow(

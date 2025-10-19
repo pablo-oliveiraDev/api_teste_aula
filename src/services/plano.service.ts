@@ -24,7 +24,7 @@ export class PlanoService {
      */
     public async generateAndSavePlan(input: LessonPlanInput): Promise<GeneratedLessonPlan> {
         
-        const { nivel_ensino, componente, tema, duracao, recursos, userId } = input;
+        const { nivel_ensino, componente, tema, duracao, recursos, user_id } = input;
 
         // 1. Montagem do Prompt
         const promptText = `
@@ -60,7 +60,7 @@ export class PlanoService {
         const { error: dbError } = await supabase
             .from('planos_de_aula')
             .insert({
-                user_id: userId,
+                user_id: user_id,
                 nivel_ensino,
                 componente,
                 tema,
@@ -78,12 +78,12 @@ export class PlanoService {
     /**
      * Busca todos os planos de aula de um usuário logado.
      */
-    public async getPlanosByUserId(userId: string): Promise<PlanoDTO[]> {
-        
+    public async getPlanosByUserId(user_id: string): Promise<PlanoDTO[]> {
+        console.log("Service: Filtrando por ID:", user_id);
         const { data: planosRaw, error } = await supabase
             .from('planos_de_aula')
             .select('*')
-            .eq('user_id', userId) 
+            .eq('user_id', user_id) 
             .order('created_at', { ascending: false });
 
         if (error) {

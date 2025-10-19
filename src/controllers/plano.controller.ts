@@ -14,7 +14,7 @@ export class PlanoController {
         const input: LessonPlanInput = req.body;
 
         // Validação de Entradas Críticas
-        if (!input.nivel_ensino || !input.componente || !input.tema || !input.userId) {
+        if (!input.nivel_ensino || !input.componente || !input.tema || !input.user_id) {
             res.status(400).json({ error: 'Nível, Componente, Tema e ID do Usuário são obrigatórios.' });
             return;
         }
@@ -34,16 +34,17 @@ export class PlanoController {
 
     // GET /api/planos?userId=... (Listagem)
     public async getPlanos(req: GetPlanosRequest, res: Response<PlanoDTO[] | { error: string }>): Promise<void> {
-        const userId = req.query.userId;
+        const user_id = req.params.id;
+       // const userId = (req as any).userId.body;
 
-        if (!userId) {
+        if (!user_id) {
             res.status(400).json({ error: 'O query parameter "userId" é obrigatório para listagem.' });
             return;
         }
 
         try {
             // Chama o Service: Apenas DB
-            const planos = await planoService.getPlanosByUserId(userId);
+            const planos = await planoService.getPlanosByUserId(user_id);
 
             res.status(200).json(planos);
 

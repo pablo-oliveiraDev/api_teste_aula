@@ -5,7 +5,7 @@ import { Request } from 'express';
 
 // Tipagem da Row do Banco de Dados
 export interface PlanoDeAulaRow {
-    id: number;
+    id: string;
     user_id: string;
     tema: string;
     nivel_ensino: string;
@@ -16,7 +16,7 @@ export interface PlanoDeAulaRow {
 
 // Tipagem do DTO (Data Transfer Object) para o cliente (listagem)
 export type PlanoDTO = {
-    id: number;
+    id: string;
     tema: string;
     nivel: string;
     data: string; // Data formatada

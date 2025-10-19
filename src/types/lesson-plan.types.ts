@@ -7,7 +7,7 @@ export interface LessonPlanInput {
   tema: string;
   duracao?: string;
   recursos?: string;
-  userId: string; // ID do usuário logado no Next.js
+  user_id: string; // ID do usuário logado no Next.js
 }
 
 // Tipagem da Saída da IA (Formato rígido do plano de aula)
